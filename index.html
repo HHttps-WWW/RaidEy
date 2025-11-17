@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raid-Ey | Discord Webhook Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0f0f13;
+            --bg-secondary: #1a1a23;
+            --bg-tertiary: #252532;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --accent: #7289da;
+            --accent-hover: #5b73c4;
+            --success: #43b581;
+            --warning: #faa61a;
+            --danger: #f04747;
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --glow: 0 0 20px rgba(114, 137, 218, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(26, 26, 35, 0.9);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--bg-tertiary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--text-secondary);
+        }
+
+        .btn-outline:hover {
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(114, 137, 218, 0.1) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent), #9b59b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Search and Filter Section */
+        .search-section {
+            background-color: var(--bg-secondary);
+            padding: 40px 0;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 20px 18px 60px;
+            border-radius: var(--border-radius);
+            border: none;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: var(--glow);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .search-box input:focus + i {
+            color: var(--accent);
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: none;
+            min-width: 180px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            box-shadow: var(--glow);
+        }
+
+        .search-results {
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Webhooks Grid */
+        .webhooks-section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .webhooks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .webhook-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--bg-tertiary);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .webhook-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glow);
+        }
+
+        .webhook-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--bg-tertiary);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .webhook-info h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .webhook-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .webhook-category {
+            background-color: var(--accent);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .webhook-card:hover .webhook-category {
+            transform: scale(1.05);
+        }
+
+        .webhook-body {
+            padding: 25px;
+        }
+
+        .webhook-description {
+            margin-bottom: 25px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .webhook-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .webhook-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+        }
+
+        .webhook-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .webhook-actions .btn {
+            flex: 1;
+            justify-content: center;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            margin-bottom: 30px;
+            color: var(--bg-tertiary);
+        }
+
+        .empty-state h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glow);
+        }
+
+        .stat-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-tertiary);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 25px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a:hover {
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            position: relative;
+            box-shadow: var(--shadow);
+            transform: scale(0.9);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-tertiary);
+        }
+
+        .modal-body {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--bg-tertiary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(114, 137, 218, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            background-color: var(--success);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background-color: var(--danger);
+        }
+
+        .toast.warning {
+            background-color: var(--warning);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .webhooks-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        /* Discord Communities Section */
+        .communities-section {
+            padding: 60px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .communities-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .community-group {
+            background-color: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .community-header {
+            padding: 25px;
+            background-color: rgba(114, 137, 218, 0.1);
+            border-bottom: 1px solid var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .community-header i {
+            font-size: 24px;
+            color: var(--accent);
+        }
+
+        .community-header h3 {
+            font-size: 22px;
+        }
+
+        .community-webhooks {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        /* Verification Badge */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: rgba(67, 181, 129, 0.2);
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Webhook Status */
+        .webhook-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-online {
+            background-color: rgba(67, 181, 129, 0.2);
+            color: var(--success);
+        }
+
+        .status-offline {
+            background-color: rgba(240, 71, 71, 0.2);
+            color: var(--danger);
+        }
+
+        .status-unknown {
+            background-color: rgba(250, 166, 26, 0.2);
+            color: var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-link"></i>
+                    <span>Raid-Ey</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-search"></i> Discover</a></li>
+                        <li><a href="#"><i class="fas fa-fire"></i> Popular</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Recent</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline" id="signInBtn"><i class="fas fa-user"></i> Sign In</button>
+                    <button class="btn btn-primary" id="submitWebhookBtn"><i class="fas fa-plus"></i> Submit Webhook</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Discover Discord Webhooks</h1>
+            <p>A centralized directory for Discord webhooks. Find, test, and integrate webhooks from communities across Discord.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="exploreBtn"><i class="fas fa-compass"></i> Explore Webhooks</button>
+                <button class="btn btn-outline" id="learnMoreBtn"><i class="fas fa-book"></i> Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search webhooks by server, channel, or description...">
+                </div>
+                <button class="btn btn-primary" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div class="filter-container">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="development">Development</option>
+                    <option value="social">Social Media</option>
+                    <option value="news">News</option>
+                    <option value="entertainment">Entertainment</option>
+                </select>
+                <select class="filter-select" id="sortFilter">
+                    <option value="newest">Sort by: Newest</option>
+                    <option value="popular">Sort by: Popular</option>
+                    <option value="active">Sort by: Most Active</option>
+                </select>
+                <select class="filter-select" id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="verified">Verified Only</option>
+                    <option value="active">Active Only</option>
+                </select>
+                <button class="btn btn-outline" id="resetFiltersBtn"><i class="fas fa-redo"></i> Reset Filters</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                No webhooks found. Be the first to submit one!
+            </div>
+        </div>
+    </section>
+
+    <!-- Webhooks Section -->
+    <section class="webhooks-section" id="webhooksSection">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Available Webhooks</h2>
+                <div>
+                    <button class="btn btn-outline" id="refreshWebhooksBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-inbox"></i>
+                <h3>No Webhooks Yet</h3>
+                <p>The webhook directory is currently empty. Be the first to contribute by submitting a webhook from your Discord community!</p>
+                <button class="btn btn-primary" id="emptySubmitBtn"><i class="fas fa-plus"></i> Submit Your First Webhook</button>
+            </div>
+            
+            <!-- Discord Communities with Webhooks -->
+            <div class="communities-container" id="communitiesContainer" style="display: none;">
+                <!-- Communities will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card" style="animation-delay: 0.1s">
+                    <div class="stat-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="stat-number" id="totalWebhooks">0</div>
+                    <div class="stat-label">Active Webhooks</div>
+                </div>
+                <div class="stat-card" style="animation-delay: 0.2s">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="totalCommunities">0</div>
+                    <div class="stat-label">Communities</div>
+                </div>
+                <div class="stat-card" style="animation-delay: 0.3s">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number" id="verifiedWebhooks">0</div>
+                    <div class="stat-label">Verified</div>
+                </div>
+                <div class="stat-card" style="animation-delay: 0.4s">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-number" id="testsThisMonth">0</div>
+                    <div class="stat-label">Tests This Month</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Raid-Ey</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Features</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> API Access</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Community Guidelines</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Webhook Security</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cookie Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> DMCA</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-discord"></i> Discord</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Raid-Ey. All rights reserved. This site is for educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Submit Webhook Modal -->
+    <div class="modal" id="submitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Submit Webhook</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="communityName">Discord Community Name</label>
+                    <input type="text" id="communityName" class="form-control" placeholder="e.g., Gaming Central">
+                </div>
+                <div class="form-group">
+                    <label for="channelName">Channel Name</label>
+                    <input type="text" id="channelName" class="form-control" placeholder="e.g., #announcements">
+                </div>
+                <div class="form-group">
+                    <label for="webhookUrl">Webhook URL</label>
+                    <input type="text" id="webhookUrl" class="form-control" placeholder="https://discord.com/api/webhooks/...">
+                </div>
+                <div class="form-group">
+                    <label for="webhookCategory">Category</label>
+                    <select id="webhookCategory" class="form-control">
+                        <option value="gaming">Gaming</option>
+                        <option value="development">Development</option>
+                        <option value="social">Social Media</option>
+                        <option value="news">News</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="webhookDescription">Description</label>
+                    <textarea id="webhookDescription" class="form-control" placeholder="Describe what this webhook is used for..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="webhookUsername">Webhook Username (Optional)</label>
+                        <input type="text" id="webhookUsername" class="form-control" placeholder="Custom username for the webhook">
+                    </div>
+                    <div class="form-group">
+                        <label for="webhookAvatar">Avatar URL (Optional)</label>
+                        <input type="text" id="webhookAvatar" class="form-control" placeholder="https://example.com/avatar.png">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="submitWebhookConfirm" style="width: 100%;"><i class="fas fa-paper-plane"></i> Submit Webhook</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Webhook Modal -->
+    <div class="modal" id="testModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Test Webhook</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="testMessage">Test Message</label>
+                    <textarea id="testMessage" class="form-control" rows="4">Hello from Raid-Ey! This is a test message.</textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="testUsername">Username (Optional)</label>
+                        <input type="text" id="testUsername" class="form-control" placeholder="Webhook Username">
+                    </div>
+                    <div class="form-group">
+                        <label for="testAvatar">Avatar URL (Optional)</label>
+                        <input type="text" id="testAvatar" class="form-control" placeholder="https://example.com/avatar.png">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="testWebhookUrl">Webhook URL</label>
+                    <input type="text" id="testWebhookUrl" class="form-control" readonly>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="sendTestMessage" style="width: 100%;"><i class="fas fa-paper-plane"></i> Send Test Message</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign In Modal -->
+    <div class="modal" id="signInModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Sign In to Raid-Ey</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Your password">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">
+                        <i class="fab fa-discord"></i> Sign in with Discord
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="signInConfirm" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                <p style="text-align: center; margin-top: 15px; color: var(--text-secondary);">
+                    Don't have an account? <a href="#" style="color: var(--accent);">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Application State
+        const state = {
+            webhooks: [],
+            communities: {},
+            filters: {
+                category: 'all',
+                sort: 'newest',
+                status: 'all',
+                search: ''
+            },
+            stats: {
+                totalWebhooks: 0,
+                totalCommunities: 0,
+                verifiedWebhooks: 0,
+                testsThisMonth: 0
+            }
+        };
+
+        // DOM Elements
+        const elements = {
+            // Buttons
+            signInBtn: document.getElementById('signInBtn'),
+            submitWebhookBtn: document.getElementById('submitWebhookBtn'),
+            exploreBtn: document.getElementById('exploreBtn'),
+            learnMoreBtn: document.getElementById('learnMoreBtn'),
+            searchBtn: document.getElementById('searchBtn'),
+            resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+            refreshWebhooksBtn: document.getElementById('refreshWebhooksBtn'),
+            emptySubmitBtn: document.getElementById('emptySubmitBtn'),
+            submitWebhookConfirm: document.getElementById('submitWebhookConfirm'),
+            sendTestMessage: document.getElementById('sendTestMessage'),
+            signInConfirm: document.getElementById('signInConfirm'),
+            
+            // Modals
+            submitModal: document.getElementById('submitModal'),
+            testModal: document.getElementById('testModal'),
+            signInModal: document.getElementById('signInModal'),
+            
+            // Filters
+            categoryFilter: document.getElementById('categoryFilter'),
+            sortFilter: document.getElementById('sortFilter'),
+            statusFilter: document.getElementById('statusFilter'),
+            searchInput: document.getElementById('searchInput'),
+            
+            // Content Areas
+            emptyState: document.getElementById('emptyState'),
+            communitiesContainer: document.getElementById('communitiesContainer'),
+            searchResults: document.getElementById('searchResults'),
+            webhooksSection: document.getElementById('webhooksSection'),
+            
+            // Stats
+            totalWebhooks: document.getElementById('totalWebhooks'),
+            totalCommunities: document.getElementById('totalCommunities'),
+            verifiedWebhooks: document.getElementById('verifiedWebhooks'),
+            testsThisMonth: document.getElementById('testsThisMonth'),
+            
+            // Toast
+            toast: document.getElementById('toast')
+        };
+
+        // Initialize the application
+        function init() {
+            loadWebhooksFromStorage();
+            setupEventListeners();
+            updateUI();
+        }
+
+        // Load webhooks from localStorage
+        function loadWebhooksFromStorage() {
+            const storedWebhooks = localStorage.getItem('raidEyWebhooks');
+            if (storedWebhooks) {
+                state.webhooks = JSON.parse(storedWebhooks);
+                organizeWebhooksByCommunity();
+                updateStats();
+            }
+        }
+
+        // Save webhooks to localStorage
+        function saveWebhooksToStorage() {
+            localStorage.setItem('raidEyWebhooks', JSON.stringify(state.webhooks));
+        }
+
+        // Organize webhooks by community
+        function organizeWebhooksByCommunity() {
+            state.communities = {};
+            
+            state.webhooks.forEach(webhook => {
+                if (!state.communities[webhook.community]) {
+                    state.communities[webhook.community] = [];
+                }
+                state.communities[webhook.community].push(webhook);
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            state.stats.totalWebhooks = state.webhooks.length;
+            state.stats.totalCommunities = Object.keys(state.communities).length;
+            state.stats.verifiedWebhooks = state.webhooks.filter(w => w.verified).length;
+            
+            // Update DOM
+            elements.totalWebhooks.textContent = state.stats.totalWebhooks;
+            elements.totalCommunities.textContent = state.stats.totalCommunities;
+            elements.verifiedWebhooks.textContent = state.stats.verifiedWebhooks;
+        }
+
+        // Update the UI based on current state
+        function updateUI() {
+            // Show empty state or webhooks
+            if (state.webhooks.length === 0) {
+                elements.emptyState.style.display = 'block';
+                elements.communitiesContainer.style.display = 'none';
+                elements.searchResults.textContent = 'No webhooks found. Be the first to submit one!';
+            } else {
+                elements.emptyState.style.display = 'none';
+                elements.communitiesContainer.style.display = 'block';
+                renderWebhooks();
+            }
+            
+            updateStats();
+        }
+
+        // Render webhooks based on current filters
+        function renderWebhooks() {
+            // Clear current content
+            elements.communitiesContainer.innerHTML = '';
+            
+            // Apply filters
+            let filteredWebhooks = [...state.webhooks];
+            
+            // Category filter
+            if (state.filters.category !== 'all') {
+                filteredWebhooks = filteredWebhooks.filter(webhook => 
+                    webhook.category === state.filters.category
+                );
+            }
+            
+            // Status filter
+            if (state.filters.status === 'verified') {
+                filteredWebhooks = filteredWebhooks.filter(webhook => webhook.verified);
+            } else if (state.filters.status === 'active') {
+                filteredWebhooks = filteredWebhooks.filter(webhook => webhook.status === 'online');
+            }
+            
+            // Search filter
+            if (state.filters.search) {
+                const searchTerm = state.filters.search.toLowerCase();
+                filteredWebhooks = filteredWebhooks.filter(webhook => 
+                    webhook.community.toLowerCase().includes(searchTerm) ||
+                    webhook.channel.toLowerCase().includes(searchTerm) ||
+                    webhook.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Sort webhooks
+            if (state.filters.sort === 'newest') {
+                filteredWebhooks.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            } else if (state.filters.sort === 'popular') {
+                filteredWebhooks.sort((a, b) => b.testCount - a.testCount);
+            } else if (state.filters.sort === 'active') {
+                filteredWebhooks.sort((a, b) => new Date(b.lastTested) - new Date(a.lastTested));
+            }
+            
+            // Update search results text
+            elements.searchResults.textContent = `Found ${filteredWebhooks.length} webhook${filteredWebhooks.length !== 1 ? 's' : ''}`;
+            
+            // Group filtered webhooks by community
+            const filteredCommunities = {};
+            filteredWebhooks.forEach(webhook => {
+                if (!filteredCommunities[webhook.community]) {
+                    filteredCommunities[webhook.community] = [];
+                }
+                filteredCommunities[webhook.community].push(webhook);
+            });
+            
+            // Render communities
+            Object.keys(filteredCommunities).forEach(communityName => {
+                const communityElement = document.createElement('div');
+                communityElement.className = 'community-group';
+                communityElement.style.animationDelay = `${Math.random() * 0.3}s`;
+                
+                communityElement.innerHTML = `
+                    <div class="community-header">
+                        <i class="fas fa-server"></i>
+                        <h3>${communityName}</h3>
+                    </div>
+                    <div class="community-webhooks">
+                        ${filteredCommunities[communityName].map(webhook => `
+                            <div class="webhook-card">
+                                <div class="webhook-header">
+                                    <div class="webhook-info">
+                                        <h3>${webhook.channel} ${webhook.verified ? '<span class="verified-badge"><i class="fas fa-check-circle"></i> Verified</span>' : ''}</h3>
+                                        <p>${webhook.community}</p>
+                                    </div>
+                                    <span class="webhook-category">${getCategoryName(webhook.category)}</span>
+                                </div>
+                                <div class="webhook-body">
+                                    <p class="webhook-description">${webhook.description}</p>
+                                    <div class="webhook-meta">
+                                        <span><i class="fas fa-calendar"></i> Added ${formatDate(webhook.createdAt)}</span>
+                                        <span class="webhook-status ${webhook.status === 'online' ? 'status-online' : webhook.status === 'offline' ? 'status-offline' : 'status-unknown'}">
+                                            <i class="fas fa-circle"></i> ${webhook.status}
+                                        </span>
+                                    </div>
+                                    <div class="webhook-actions">
+                                        <button class="btn btn-primary copy-webhook" data-webhook="${webhook.url}">
+                                            <i class="fas fa-copy"></i> Copy
+                                        </button>
+                                        <button class="btn btn-outline test-webhook" data-webhook="${webhook.url}">
+                                            <i class="fas fa-bolt"></i> Test
+                                        </button>
+                                        <button class="btn btn-outline view-webhook" data-webhook="${webhook.id}">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                elements.communitiesContainer.appendChild(communityElement);
+            });
+            
+            // Add event listeners to the new buttons
+            document.querySelectorAll('.copy-webhook').forEach(button => {
+                button.addEventListener('click', handleCopyWebhook);
+            });
+            
+            document.querySelectorAll('.test-webhook').forEach(button => {
+                button.addEventListener('click', handleTestWebhook);
+            });
+            
+            document.querySelectorAll('.view-webhook').forEach(button => {
+                button.addEventListener('click', handleViewWebhook);
+            });
+        }
+
+        // Event Handlers
+        function setupEventListeners() {
+            // Modal open buttons
+            elements.signInBtn.addEventListener('click', () => openModal(elements.signInModal));
+            elements.submitWebhookBtn.addEventListener('click', () => openModal(elements.submitModal));
+            elements.emptySubmitBtn.addEventListener('click', () => openModal(elements.submitModal));
+            
+            // Modal close buttons
+            document.querySelectorAll('.modal-close').forEach(button => {
+                button.addEventListener('click', closeModals);
+            });
+            
+            // Modal background close
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModals();
+                });
+            });
+            
+            // Form submissions
+            elements.submitWebhookConfirm.addEventListener('click', handleSubmitWebhook);
+            elements.sendTestMessage.addEventListener('click', handleTestMessage);
+            elements.signInConfirm.addEventListener('click', handleSignIn);
+            
+            // Filter changes
+            elements.categoryFilter.addEventListener('change', (e) => {
+                state.filters.category = e.target.value;
+                renderWebhooks();
+            });
+            
+            elements.sortFilter.addEventListener('change', (e) => {
+                state.filters.sort = e.target.value;
+                renderWebhooks();
+            });
+            
+            elements.statusFilter.addEventListener('change', (e) => {
+                state.filters.status = e.target.value;
+                renderWebhooks();
+            });
+            
+            elements.searchInput.addEventListener('input', (e) => {
+                state.filters.search = e.target.value;
+                renderWebhooks();
+            });
+            
+            elements.searchBtn.addEventListener('click', () => {
+                state.filters.search = elements.searchInput.value;
+                renderWebhooks();
+            });
+            
+            elements.resetFiltersBtn.addEventListener('click', resetFilters);
+            elements.refreshWebhooksBtn.addEventListener('click', refreshWebhooks);
+            
+            // Other buttons
+            elements.exploreBtn.addEventListener('click', () => {
+                elements.webhooksSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            elements.learnMoreBtn.addEventListener('click', () => {
+                showToast('Learn more about Raid-Ey on our documentation page!', 'info');
+            });
+        }
+
+        // Handle webhook submission
+        function handleSubmitWebhook() {
+            const communityName = document.getElementById('communityName').value;
+            const channelName = document.getElementById('channelName').value;
+            const webhookUrl = document.getElementById('webhookUrl').value;
+            const category = document.getElementById('webhookCategory').value;
+            const description = document.getElementById('webhookDescription').value;
+            
+            if (!communityName || !channelName || !webhookUrl || !description) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Validate webhook URL format
+            if (!webhookUrl.startsWith('https://discord.com/api/webhooks/')) {
+                showToast('Please enter a valid Discord webhook URL', 'error');
+                return;
+            }
+            
+            const newWebhook = {
+                id: generateId(),
+                community: communityName,
+                channel: channelName,
+                url: webhookUrl,
+                category: category,
+                description: description,
+                username: document.getElementById('webhookUsername').value || null,
+                avatar: document.getElementById('webhookAvatar').value || null,
+                verified: false,
+                status: 'unknown',
+                testCount: 0,
+                lastTested: null,
+                createdAt: new Date().toISOString()
+            };
+            
+            state.webhooks.push(newWebhook);
+            organizeWebhooksByCommunity();
+            saveWebhooksToStorage();
+            updateUI();
+            closeModals();
+            
+            // Reset form
+            document.getElementById('communityName').value = '';
+            document.getElementById('channelName').value = '';
+            document.getElementById('webhookUrl').value = '';
+            document.getElementById('webhookDescription').value = '';
+            document.getElementById('webhookUsername').value = '';
+            document.getElementById('webhookAvatar').value = '';
+            
+            showToast('Webhook submitted successfully! It will be reviewed by our team.', 'success');
+        }
+
+        // Handle webhook copy
+        function handleCopyWebhook(e) {
+            const webhookUrl = e.currentTarget.getAttribute('data-webhook');
+            
+            navigator.clipboard.writeText(webhookUrl).then(() => {
+                const button = e.currentTarget;
+                const originalHTML = button.innerHTML;
+                
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.style.backgroundColor = 'var(--success)';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.style.backgroundColor = '';
+                }, 2000);
+                
+                showToast('Webhook URL copied to clipboard!', 'success');
+            }).catch(err => {
+                showToast('Failed to copy webhook URL', 'error');
+                console.error('Copy failed:', err);
+            });
+        }
+
+        // Handle webhook test
+        function handleTestWebhook(e) {
+            const webhookUrl = e.currentTarget.getAttribute('data-webhook');
+            document.getElementById('testWebhookUrl').value = webhookUrl;
+            openModal(elements.testModal);
+        }
+
+        // Handle test message sending
+        function handleTestMessage() {
+            const webhookUrl = document.getElementById('testWebhookUrl').value;
+            const message = document.getElementById('testMessage').value;
+            const username = document.getElementById('testUsername').value;
+            const avatar = document.getElementById('testAvatar').value;
+            
+            if (!message) {
+                showToast('Please enter a test message', 'error');
+                return;
+            }
+            
+            const button = elements.sendTestMessage;
+            const originalHTML = button.innerHTML;
+            
+            button.innerHTML = '<span class="spinner"></span> Sending...';
+            button.disabled = true;
+            
+            // Prepare payload
+            const payload = {
+                content: message
+            };
+            
+            if (username) payload.username = username;
+            if (avatar) payload.avatar_url = avatar;
+            
+            // Send test message
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (response.ok) {
+                    showToast('Test message sent successfully!', 'success');
+                    
+                    // Update webhook stats
+                    const webhook = state.webhooks.find(w => w.url === webhookUrl);
+                    if (webhook) {
+                        webhook.testCount++;
+                        webhook.lastTested = new Date().toISOString();
+                        webhook.status = 'online';
+                        saveWebhooksToStorage();
+                        updateStats();
+                    }
+                } else {
+                    showToast('Failed to send test message. Webhook might be invalid.', 'error');
+                    
+                    // Update webhook status
+                    const webhook = state.webhooks.find(w => w.url === webhookUrl);
+                    if (webhook) {
+                        webhook.status = 'offline';
+                        saveWebhooksToStorage();
+                    }
+                }
+            })
+            .catch(error => {
+                showToast('Failed to send test message. Please check the webhook URL.', 'error');
+                console.error('Test failed:', error);
+                
+                // Update webhook status
+                const webhook = state.webhooks.find(w => w.url === webhookUrl);
+                if (webhook) {
+                    webhook.status = 'offline';
+                    saveWebhooksToStorage();
+                }
+            })
+            .finally(() => {
+                button.innerHTML = originalHTML;
+                button.disabled = false;
+                closeModals();
+            });
+        }
+
+        // Handle view webhook details
+        function handleViewWebhook(e) {
+            const webhookId = e.currentTarget.getAttribute('data-webhook');
+            const webhook = state.webhooks.find(w => w.id === webhookId);
+            
+            if (webhook) {
+                showToast(`Viewing details for ${webhook.channel} in ${webhook.community}`, 'info');
+                // In a real app, this would open a detailed view modal
+            }
+        }
+
+        // Handle sign in
+        function handleSignIn() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showToast('Please enter both email and password', 'error');
+                return;
+            }
+            
+            // Simulate sign in process
+            const button = elements.signInConfirm;
+            const originalHTML = button.innerHTML;
+            
+            button.innerHTML = '<span class="spinner"></span> Signing in...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.disabled = false;
+                closeModals();
+                showToast('Successfully signed in!', 'success');
+                
+                // Update UI for signed in state
+                elements.signInBtn.innerHTML = '<i class="fas fa-user"></i> My Account';
+            }, 1500);
+        }
+
+        // Reset all filters
+        function resetFilters() {
+            state.filters = {
+                category: 'all',
+                sort: 'newest',
+                status: 'all',
+                search: ''
+            };
+            
+            elements.categoryFilter.value = 'all';
+            elements.sortFilter.value = 'newest';
+            elements.statusFilter.value = 'all';
+            elements.searchInput.value = '';
+            
+            renderWebhooks();
+            showToast('Filters reset', 'info');
+        }
+
+        // Refresh webhooks
+        function refreshWebhooks() {
+            const button = elements.refreshWebhooksBtn;
+            const originalHTML = button.innerHTML;
+            
+            button.innerHTML = '<span class="spinner"></span> Refreshing...';
+            button.disabled = true;
+            
+            // Simulate refresh
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.disabled = false;
+                renderWebhooks();
+                showToast('Webhooks refreshed', 'success');
+            }, 1000);
+        }
+
+        // Modal functions
+        function openModal(modal) {
+            closeModals();
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 300);
+            });
+        }
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            elements.toast.textContent = message;
+            elements.toast.className = 'toast';
+            elements.toast.classList.add(type);
+            elements.toast.classList.add('show');
+            
+            // Add icon based on type
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'error') icon = 'exclamation-circle';
+            if (type === 'warning') icon = 'exclamation-triangle';
+            
+            elements.toast.innerHTML = `<i class="fas fa-${icon}"></i> ${message}`;
+            
+            setTimeout(() => {
+                elements.toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Utility functions
+        function generateId() {
+            return 'wh_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                gaming: 'Gaming',
+                development: 'Development',
+                social: 'Social Media',
+                news: 'News',
+                entertainment: 'Entertainment',
+                other: 'Other'
+            };
+            return categories[category] || 'Other';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 1) return 'today';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
+            return `${Math.floor(diffDays / 30)} months ago`;
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
